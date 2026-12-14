@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "characterFile": "assets/character/kusja.glb",
+  "pipelineFile": "assets/character/test/pipeline-blob.glb",
+  "pipelineMarker": "pipeline-test",
+  "fps": 24,
+  "axes": {
+    "up": "+Y",
+    "front": "+Z",
+    "unit": "meter",
+    "blender": "Z up, face toward -Y. Blender's glTF export converts that to this file."
+  },
+  "bounds": {
+    "heightMin": 0.9,
+    "heightMax": 1.4,
+    "heightTarget": 1.15,
+    "centerXMax": 0.2
+  },
+  "budgets": {
+    "maxTriangles": 40000,
+    "maxTextures": 2,
+    "maxTextureSize": 2048,
+    "allowedImageMimeTypes": ["image/png", "image/jpeg"]
+  },
+  "forbiddenExtensions": ["KHR_draco_mesh_compression", "EXT_meshopt_compression"],
+  "bones": [
+    "root",
+    "body",
+    "head",
+    "ear_L_01",
+    "ear_L_02",
+    "ear_L_03",
+    "ear_R_01",
+    "ear_R_02",
+    "ear_R_03",
+    "tail_01",
+    "tail_02",
+    "tail_03",
+    "tail_04",
+    "tail_05",
+    "tail_06",
+    "eye_L",
+    "eye_R",
+    "earModule_L",
+    "earModule_R",
+    "forehead",
+    "paw_FL",
+    "paw_FR",
+    "paw_BL",
+    "paw_BR"
+  ],
+  "morphs": ["blink_L", "blink_R", "happy", "surprised", "sleepy", "thinking", "curious"],
+  "materials": [
+    {
+      "name": "body_milk",
+      "role": "Body, outer ears, tail, and paws. Milky white, glossy, not pure white.",
+      "baseColor": "#F7F2E8",
+      "metallic": 0,
+      "roughness": 0.28,
+      "coat": 0.4,
+      "coatRoughness": 0.18,
+      "ior": 1.46,
+      "emissive": "#000000",
+      "emissiveStrength": 0
+    },
+    {
+      "name": "accent_raspberry",
+      "role": "Ear inners, paw pads, tail tip, and the headphone cushions. Raspberry Jam.",
+      "baseColor": "#CC4A66",
+      "metallic": 0.04,
+      "roughness": 0.32,
+      "coat": 0.25,
+      "coatRoughness": 0.2,
+      "ior": 1.46,
+      "emissive": "#000000",
+      "emissiveStrength": 0
+    },
+    {
+      "name": "emissive_raspberry",
+      "role": "Forehead oval and the thin glow on the ear modules. Soft raspberry light, not a lamp.",
+      "baseColor": "#CC4A66",
+      "metallic": 0,
+      "roughness": 0.45,
+      "coat": 0.1,
+      "coatRoughness": 0.3,
+      "ior": 1.45,
+      "emissive": "#CC4A66",
+      "emissiveStrength": 2
+    },
+    {
+      "name": "eye_blue",
+      "role": "Irises. They stay blue.",
+      "baseColor": "#2F9FE0",
+      "metallic": 0,
+      "roughness": 0.08,
+      "coat": 0.85,
+      "coatRoughness": 0.05,
+      "ior": 1.5,
+      "emissive": "#000000",
+      "emissiveStrength": 0
+    }
+  ],
+  "clips": [
+    {
+      "name": "idle_loop",
+      "state": "idle",
+      "seconds": 4,
+      "loop": true,
+      "frameStart": 1,
+      "frameEnd": 97,
+      "crossfadeSeconds": 0.35
+    },
+    {
+      "name": "tap_jump",
+      "state": "tap",
+      "seconds": 0.5,
+      "loop": false,
+      "frameStart": 1,
+      "frameEnd": 13,
+      "crossfadeSeconds": 0.12
+    },
+    {
+      "name": "shake_spin",
+      "state": "shake",
+      "seconds": 0.75,
+      "loop": false,
+      "frameStart": 1,
+      "frameEnd": 19,
+      "crossfadeSeconds": 0.1
+    },
+    {
+      "name": "thinking_loop",
+      "state": "thinking",
+      "seconds": 3,
+      "loop": true,
+      "frameStart": 1,
+      "frameEnd": 73,
+      "crossfadeSeconds": 0.3
+    },
+    {
+      "name": "idea_found",
+      "state": "ideaFound",
+      "seconds": 1.25,
+      "loop": false,
+      "frameStart": 1,
+      "frameEnd": 31,
+      "crossfadeSeconds": 0.18
+    },
+    {
+      "name": "celebrate",
+      "state": "completed",
+      "seconds": 2.5,
+      "loop": false,
+      "frameStart": 1,
+      "frameEnd": 61,
+      "crossfadeSeconds": 0.18
+    },
+    {
+      "name": "drowsy",
+      "state": "drowsy",
+      "seconds": 2,
+      "loop": false,
+      "frameStart": 1,
+      "frameEnd": 49,
+      "crossfadeSeconds": 0.4
+    },
+    {
+      "name": "sleep_loop",
+      "state": "sleeping",
+      "seconds": 4,
+      "loop": true,
+      "frameStart": 1,
+      "frameEnd": 97,
+      "crossfadeSeconds": 0.45
+    },
+    {
+      "name": "wake",
+      "state": "wake",
+      "seconds": 0.75,
+      "loop": false,
+      "frameStart": 1,
+      "frameEnd": 19,
+      "crossfadeSeconds": 0.15
+    }
+  ],
+  "expressions": {
+    "idle": {},
+    "tap": { "surprised": 0.9 },
+    "shake": { "surprised": 1 },
+    "thinking": { "thinking": 1 },
+    "ideaFound": { "happy": 1, "curious": 0.35 },
+    "completed": { "happy": 1 },
+    "drowsy": { "sleepy": 0.65 },
+    "sleeping": { "sleepy": 1, "blink_L": 1, "blink_R": 1 },
+    "wake": { "surprised": 0.45 }
+  }
+}

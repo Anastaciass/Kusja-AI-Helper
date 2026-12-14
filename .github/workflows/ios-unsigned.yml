@@ -25,6 +25,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: node scripts/link-kusja-glb.cjs
+      - run: node scripts/validate-glb.cjs assets/character/test/pipeline-blob.glb
+      - run: node scripts/validate-glb.cjs --if-present assets/character/kusja.glb
       - run: npm test
       - run: npx tsc --noEmit
 
@@ -39,6 +42,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: node scripts/link-kusja-glb.cjs
       - name: CocoaPods
         run: (command -v pod >/dev/null && pod --version) || sudo gem install cocoapods
       - name: Build unsigned IPA

@@ -158,6 +158,7 @@ export function HomeScreen() {
         setCard(idea);
         setPhase('ideaFound');
         setSpeech(pickLine(linePool('ideaFound', settings.language), speechRef.current));
+        if (settings.soundEnabled) playCue('idea');
         await app.rememberGeneration(idea);
       } catch {
         keys.gemini = undefined;
@@ -166,7 +167,7 @@ export function HomeScreen() {
         setPhase('idle');
       }
     },
-    [activities, app, card, feel, settings.language, settings.lastActivityId, settings.mistralFallback],
+    [activities, app, card, feel, settings.language, settings.lastActivityId, settings.mistralFallback, settings.soundEnabled],
   );
 
   const onCharacterPress = useCallback(() => {
@@ -221,7 +222,7 @@ export function HomeScreen() {
 
       <Text style={styles.speech}>{speech}</Text>
 
-      <Pressable onPress={onCharacterPress} style={styles.characterHit} accessibilityRole="button">
+      <View style={styles.characterHit}>
         <activeCharacterRenderer.Renderer
           state={phase === 'thinking' ? 'thinking' : phase}
           reducedMotion={reducedMotion}
@@ -229,8 +230,10 @@ export function HomeScreen() {
           size={compact ? 150 : 250}
           standInLabel={t.standIn}
           accessibilityLabel={t.standInA11y}
+          modelAccessibilityLabel={t.characterA11y}
+          onPress={onCharacterPress}
         />
-      </Pressable>
+      </View>
 
       {compact && card ? (
         <ActivityCard

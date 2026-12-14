@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Ellipse, Path } from 'react-native-svg';
 import type { CharacterState } from './machine';
@@ -12,6 +12,9 @@ export type CharacterRendererProps = {
   size: number;
   standInLabel: string;
   accessibilityLabel: string;
+  onPress?: () => void;
+  /** Spoken when the real model is on screen. The stand-in keeps accessibilityLabel. */
+  modelAccessibilityLabel?: string;
 };
 
 /**
@@ -26,6 +29,7 @@ export function StandInRenderer({
   size,
   standInLabel,
   accessibilityLabel,
+  onPress,
 }: CharacterRendererProps) {
   const lift = useSharedValue(0);
   const turn = useSharedValue(0);
@@ -61,8 +65,13 @@ export function StandInRenderer({
   const eyes = state === 'sleeping' ? 'closed' : state === 'drowsy' ? 'heavy' : 'open';
   const showSparkles = state === 'ideaFound';
 
-  return (
-    <View style={styles.wrap} accessibilityRole="image" accessibilityLabel={accessibilityLabel}>
+  const graphic = (
+    <View
+      style={styles.wrap}
+      accessible={!onPress}
+      accessibilityRole={onPress ? undefined : 'image'}
+      accessibilityLabel={onPress ? undefined : accessibilityLabel}
+    >
       <View style={styles.badge}>
         <Text style={styles.badgeText}>{standInLabel}</Text>
       </View>
@@ -109,6 +118,12 @@ export function StandInRenderer({
         ) : null}
       </Animated.View>
     </View>
+  );
+  if (!onPress) return graphic;
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={accessibilityLabel}>
+      {graphic}
+    </Pressable>
   );
 }
 
