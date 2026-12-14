@@ -22,7 +22,7 @@ SDK 58’s minimum iOS version is 16.4, not 15.1. That is an Expo constraint, no
 
 ### Mistral is not a silent fallback
 
-Mistral’s own docs (December 2026) say the free plan can create a key but API calls fail with HTTP 402 until you pay. Automatically calling Mistral when Gemini fails would bill you without asking. kusja only calls Mistral when **both** are true:
+Mistral needs a paid plan. Its own docs (December 2026) say the free plan can create a key but API calls fail with HTTP 402 until you pay. Automatically calling Mistral when Gemini fails would bill you without asking. kusja only calls Mistral when **both** are true:
 
 1. A Mistral key is saved in Settings.
 2. “Mistral fallback” is on.

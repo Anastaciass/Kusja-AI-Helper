@@ -111,7 +111,7 @@ export function SettingsScreen() {
       {mistralNote ? <Text style={styles.note}>{mistralNote}</Text> : null}
       <Toggle
         label={settings.language === 'ru' ? 'Запасной Mistral' : 'Mistral fallback'}
-        help={settings.language === 'ru' ? 'Только после сохранённого ключа. Может стоить денег.' : 'Only after a saved key. It may cost money.'}
+        help={settings.language === 'ru' ? 'Нужен платный план. Куся не вызывает Mistral, пока это выключено.' : 'Needs a paid plan. Kusja does not call Mistral while this is off.'}
         value={settings.mistralFallback}
         onChange={(mistralFallback) => void app.updateSettings({ mistralFallback })}
       />
