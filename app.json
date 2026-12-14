@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "kusja",
+    "slug": "kusja",
+    "scheme": "kusja",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FAFBD1"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.kusja",
+      "buildNumber": "1",
+      "infoPlist": {
+        "CFBundleDisplayName": "kusja",
+        "ITSAppUsesNonExemptEncryption": false,
+        "UIStatusBarStyle": "UIStatusBarStyleDarkContent",
+        "NSMotionUsageDescription": "If you turn on shake-to-generate, kusja notices a shake. It does not track fitness.",
+        "NSFaceIDUsageDescription": "kusja does not use Face ID. This text is unused."
+      }
+    },
+    "plugins": [
+      "expo-dev-client",
+      "expo-sqlite",
+      "expo-secure-store",
+      "expo-localization",
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/Manrope-Regular.ttf",
+            "./assets/fonts/Manrope-Medium.ttf",
+            "./assets/fonts/Manrope-SemiBold.ttf",
+            "./assets/fonts/Manrope-Bold.ttf",
+            "./assets/fonts/PlayfairDisplay-Regular.ttf",
+            "./assets/fonts/PlayfairDisplay-SemiBold.ttf",
+            "./assets/fonts/PlayfairDisplay-Italic.ttf",
+            "./assets/fonts/PlayfairDisplay-ItalicSemiBold.ttf"
+          ]
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "16.4"
+          }
+        }
+      ],
+      "./plugins/withFreeAccountEntitlements"
+    ]
+  }
+}

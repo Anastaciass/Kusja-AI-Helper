@@ -1,0 +1,211 @@
+{
+  "source": "https://itunes.apple.com/search",
+  "verifiedAt": "2026-12-13",
+  "note": "Fields come from an iTunes lookup on 2026-12-13. Blurbs are written by this project and do not name episodes. Three search hits were removed because the name match was accidental.",
+  "shows": [
+    {
+      "collectionId": 152249110,
+      "collectionName": "Radiolab",
+      "artistName": "WNYC Studios",
+      "feedUrl": "https://feeds.simplecast.com/EmVW7VGp",
+      "collectionViewUrl": "https://podcasts.apple.com/us/podcast/radiolab/id152249110?uo=4",
+      "language": "en",
+      "blurb": {
+        "en": "Radiolab (WNYC Studios) is listed on Apple Podcasts. Open the show and choose an episode yourself.",
+        "ru": "«Radiolab» (WNYC Studios) есть в каталоге Apple Podcasts. Открой шоу и выбери выпуск. Куся не придумывает выпуски."
+      }
+    },
+    {
+      "collectionId": 394775318,
+      "collectionName": "99% Invisible",
+      "artistName": "Roman Mars",
+      "feedUrl": "https://feeds.simplecast.com/BqbsxVfO",
+      "collectionViewUrl": "https://podcasts.apple.com/us/podcast/99-invisible/id394775318?uo=4",
+      "language": "en",
+      "blurb": {
+        "en": "99% Invisible (Roman Mars) is listed on Apple Podcasts. Open the show and choose an episode yourself.",
+        "ru": "«99% Invisible» (Roman Mars) есть в каталоге Apple Podcasts. Открой шоу и выбери выпуск. Куся не придумывает выпуски."
+      }
+    },
+    {
+      "collectionId": 1028908750,
+      "collectionName": "Hidden Brain",
+      "artistName": "Hidden Brain, Shankar Vedantam",
+      "feedUrl": "https://feeds.simplecast.com/kwWc0lhf",
+      "collectionViewUrl": "https://podcasts.apple.com/us/podcast/hidden-brain/id1028908750?uo=4",
+      "language": "en",
+      "blurb": {
+        "en": "Hidden Brain (Hidden Brain, Shankar Vedantam) is listed on Apple Podcasts. Open the show and choose an episode yourself.",
+        "ru": "«Hidden Brain» (Hidden Brain, Shankar Vedantam) есть в каталоге Apple Podcasts. Открой шоу и выбери выпуск. Куся не придумывает выпуски."
+      }
+    },
+    {
+      "collectionId": 1200361736,
+      "collectionName": "The Daily",
+      "artistName": "The New York Times",
+      "feedUrl": "https://feeds.simplecast.com/Sl5CSM3S",
+      "collectionViewUrl": "https://podcasts.apple.com/us/podcast/the-daily/id1200361736?uo=4",
+      "language": "en",
+      "blurb": {
+        "en": "The Daily (The New York Times) is listed on Apple Podcasts. Open the show and choose an episode yourself.",
+        "ru": "«The Daily» (The New York Times) есть в каталоге Apple Podcasts. Открой шоу и выбери выпуск. Куся не придумывает выпуски."
+      }
+    },
+    {
+      "collectionId": 278981407,
+      "collectionName": "Stuff You Should Know",
+      "artistName": "iHeartPodcasts",
+      "feedUrl": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/a91018a4-ea4f-4130-bf55-ae270180c327/44710ecc-10bb-48d1-93c7-ae270180c33e/podcast.rss",
+      "collectionViewUrl": "https://podcasts.apple.com/us/podcast/stuff-you-should-know/id278981407?uo=4",
+      "language": "en",
+      "blurb": {
+        "en": "Stuff You Should Know (iHeartPodcasts) is listed on Apple Podcasts. Open the show and choose an episode yourself.",
+        "ru": "«Stuff You Should Know» (iHeartPodcasts) есть в каталоге Apple Podcasts. Открой шоу и выбери выпуск. Куся не придумывает выпуски."
+      }
+    },
+    {
+      "collectionId": 523121474,
+      "collectionName": "TED Radio Hour",
+      "artistName": "NPR",
+      "feedUrl": "https://feeds.npr.org/510298/podcast.xml",
+      "collectionViewUrl": "https://podcasts.apple.com/us/podcast/ted-radio-hour/id523121474?uo=4",
+      "language": "en",
+      "blurb": {
+        "en": "TED Radio Hour (NPR) is listed on Apple Podcasts. Open the show and choose an episode yourself.",
+        "ru": "«TED Radio Hour» (NPR) есть в каталоге Apple Podcasts. Открой шоу и выбери выпуск. Куся не придумывает выпуски."
+      }
+    },
+    {
+      "collectionId": 1051557000,
+      "collectionName": "Science Vs",
+      "artistName": "Spotify Studios",
+      "feedUrl": "https://feeds.megaphone.fm/sciencevs",
+      "collectionViewUrl": "https://podcasts.apple.com/us/podcast/science-vs/id1051557000?uo=4",
+      "language": "en",
+      "blurb": {
+        "en": "Science Vs (Spotify Studios) is listed on Apple Podcasts. Open the show and choose an episode yourself.",
+        "ru": "«Science Vs» (Spotify Studios) есть в каталоге Apple Podcasts. Открой шоу и выбери выпуск. Куся не придумывает выпуски."
+      }
+    },
+    {
+      "collectionId": 354668519,
+      "collectionName": "Freakonomics Radio",
+      "artistName": "Freakonomics Radio + Stitcher",
+      "feedUrl": "https://feeds.simplecast.com/Y8lFbOT4",
+      "collectionViewUrl": "https://podcasts.apple.com/us/podcast/freakonomics-radio/id354668519?uo=4",
+      "language": "en",
+      "blurb": {
+        "en": "Freakonomics Radio (Freakonomics Radio + Stitcher) is listed on Apple Podcasts. Open the show and choose an episode yourself.",
+        "ru": "«Freakonomics Radio» (Freakonomics Radio + Stitcher) есть в каталоге Apple Podcasts. Открой шоу и выбери выпуск. Куся не придумывает выпуски."
+      }
+    },
+    {
+      "collectionId": 290783428,
+      "collectionName": "Planet Money",
+      "artistName": "NPR",
+      "feedUrl": "https://feeds.npr.org/510289/podcast.xml",
+      "collectionViewUrl": "https://podcasts.apple.com/us/podcast/planet-money/id290783428?uo=4",
+      "language": "en",
+      "blurb": {
+        "en": "Planet Money (NPR) is listed on Apple Podcasts. Open the show and choose an episode yourself.",
+        "ru": "«Planet Money» (NPR) есть в каталоге Apple Podcasts. Открой шоу и выбери выпуск. Куся не придумывает выпуски."
+      }
+    },
+    {
+      "collectionId": 1482575855,
+      "collectionName": "Short Wave",
+      "artistName": "NPR",
+      "feedUrl": "https://feeds.npr.org/510351/podcast.xml",
+      "collectionViewUrl": "https://podcasts.apple.com/us/podcast/short-wave/id1482575855?uo=4",
+      "language": "en",
+      "blurb": {
+        "en": "Short Wave (NPR) is listed on Apple Podcasts. Open the show and choose an episode yourself.",
+        "ru": "«Short Wave» (NPR) есть в каталоге Apple Podcasts. Открой шоу и выбери выпуск. Куся не придумывает выпуски."
+      }
+    },
+    {
+      "collectionId": 173001861,
+      "collectionName": "Dan Carlin's Hardcore History",
+      "artistName": "Dan Carlin",
+      "feedUrl": "https://feeds.feedburner.com/dancarlin/history?format=xml",
+      "collectionViewUrl": "https://podcasts.apple.com/us/podcast/dan-carlins-hardcore-history/id173001861?uo=4",
+      "language": "en",
+      "blurb": {
+        "en": "Dan Carlin's Hardcore History (Dan Carlin) is listed on Apple Podcasts. Open the show and choose an episode yourself.",
+        "ru": "«Dan Carlin's Hardcore History» (Dan Carlin) есть в каталоге Apple Podcasts. Открой шоу и выбери выпуск. Куся не придумывает выпуски."
+      }
+    },
+    {
+      "collectionId": 1548604447,
+      "collectionName": "The Ezra Klein Show",
+      "artistName": "New York Times Opinion",
+      "feedUrl": "https://feeds.simplecast.com/kEKXbjuJ",
+      "collectionViewUrl": "https://podcasts.apple.com/us/podcast/the-ezra-klein-show/id1548604447?uo=4",
+      "language": "en",
+      "blurb": {
+        "en": "The Ezra Klein Show (New York Times Opinion) is listed on Apple Podcasts. Open the show and choose an episode yourself.",
+        "ru": "«The Ezra Klein Show» (New York Times Opinion) есть в каталоге Apple Podcasts. Открой шоу и выбери выпуск. Куся не придумывает выпуски."
+      }
+    },
+    {
+      "collectionId": 73330895,
+      "collectionName": "In Our Time",
+      "artistName": "BBC Radio 4",
+      "feedUrl": "https://podcasts.files.bbci.co.uk/b006qykl.rss",
+      "collectionViewUrl": "https://podcasts.apple.com/us/podcast/in-our-time/id73330895?uo=4",
+      "language": "en",
+      "blurb": {
+        "en": "In Our Time (BBC Radio 4) is listed on Apple Podcasts. Open the show and choose an episode yourself.",
+        "ru": "«In Our Time» (BBC Radio 4) есть в каталоге Apple Podcasts. Открой шоу и выбери выпуск. Куся не придумывает выпуски."
+      }
+    },
+    {
+      "collectionId": 1001642707,
+      "collectionName": "Лекции Arzamas",
+      "artistName": "Arzamas / Арзамас",
+      "feedUrl": "https://arzamas.academy/feed_v1/podcast.rss",
+      "collectionViewUrl": "https://podcasts.apple.com/us/podcast/%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D0%B8-arzamas/id1001642707?uo=4",
+      "language": "ru",
+      "blurb": {
+        "en": "Лекции Arzamas (Arzamas / Арзамас) is listed on Apple Podcasts. Open the show and choose an episode yourself.",
+        "ru": "«Лекции Arzamas» (Arzamas / Арзамас) есть в каталоге Apple Podcasts. Открой шоу и выбери выпуск. Куся не придумывает выпуски."
+      }
+    },
+    {
+      "collectionId": 1437908350,
+      "collectionName": "Книжный базар",
+      "artistName": "Техника Речи",
+      "feedUrl": "https://cloud.mave.digital/55819",
+      "collectionViewUrl": "https://podcasts.apple.com/us/podcast/%D0%BA%D0%BD%D0%B8%D0%B6%D0%BD%D1%8B%D0%B9-%D0%B1%D0%B0%D0%B7%D0%B0%D1%80/id1437908350?uo=4",
+      "language": "ru",
+      "blurb": {
+        "en": "Книжный базар (Техника Речи) is listed on Apple Podcasts. Open the show and choose an episode yourself.",
+        "ru": "«Книжный базар» (Техника Речи) есть в каталоге Apple Podcasts. Открой шоу и выбери выпуск. Куся не придумывает выпуски."
+      }
+    },
+    {
+      "collectionId": 1171712709,
+      "collectionName": "Что случилось",
+      "artistName": "Медуза / Meduza",
+      "feedUrl": "https://meduza.io/rss/podcasts/meduza-v-kurse",
+      "collectionViewUrl": "https://podcasts.apple.com/us/podcast/%D1%87%D1%82%D0%BE-%D1%81%D0%BB%D1%83%D1%87%D0%B8%D0%BB%D0%BE%D1%81%D1%8C/id1171712709?uo=4",
+      "language": "ru",
+      "blurb": {
+        "en": "Что случилось (Медуза / Meduza) is listed on Apple Podcasts. Open the show and choose an episode yourself.",
+        "ru": "«Что случилось» (Медуза / Meduza) есть в каталоге Apple Podcasts. Открой шоу и выбери выпуск. Куся не придумывает выпуски."
+      }
+    },
+    {
+      "collectionId": 1481173571,
+      "collectionName": "Розенталь и Гильденстерн",
+      "artistName": "Техника Речи",
+      "feedUrl": "https://cloud.mave.digital/55941",
+      "collectionViewUrl": "https://podcasts.apple.com/us/podcast/%D1%80%D0%BE%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D0%BB%D1%8C-%D0%B8-%D0%B3%D0%B8%D0%BB%D1%8C%D0%B4%D0%B5%D0%BD%D1%81%D1%82%D0%B5%D1%80%D0%BD/id1481173571?uo=4",
+      "language": "ru",
+      "blurb": {
+        "en": "Розенталь и Гильденстерн (Техника Речи) is listed on Apple Podcasts. Open the show and choose an episode yourself.",
+        "ru": "«Розенталь и Гильденстерн» (Техника Речи) есть в каталоге Apple Podcasts. Открой шоу и выбери выпуск. Куся не придумывает выпуски."
+      }
+    }
+  ]
+}
