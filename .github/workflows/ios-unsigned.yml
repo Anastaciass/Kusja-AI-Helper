@@ -1,0 +1,53 @@
+name: iOS unsigned IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: release embeds the app. development is a dev client that loads Metro.
+        type: choice
+        options:
+          - release
+          - development
+        default: release
+  push:
+    tags:
+      - "v*"
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npx tsc --noEmit
+
+  ios:
+    needs: test
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: CocoaPods
+        run: (command -v pod >/dev/null && pod --version) || sudo gem install cocoapods
+      - name: Build unsigned IPA
+        env:
+          VARIANT: ${{ github.event.inputs.variant || 'release' }}
+        run: bash scripts/build-unsigned-ipa.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kusja-unsigned-${{ github.event.inputs.variant || 'release' }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
