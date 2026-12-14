@@ -9,6 +9,7 @@ export type Dictionary = {
   offlineChip: string;
   standIn: string;
   standInA11y: string;
+  characterA11y: string;
   openPodcast: string;
   activities: string;
   calendar: string;
@@ -101,6 +102,7 @@ const en: Dictionary = {
   offlineChip: 'Offline idea',
   standIn: 'STAND-IN · NOT THE FINAL 3D KUSJA',
   standInA11y: 'Stand-in character, not the final Kusja',
+  characterA11y: 'Kusja',
   openPodcast: 'Open in Apple Podcasts',
   activities: 'Activities',
   calendar: 'Calendar',
@@ -150,7 +152,7 @@ const en: Dictionary = {
   english: 'English',
   russian: 'Русский',
   sound: 'Sound',
-  soundHelp: 'No sounds are included yet. The switch is saved for when audio is added.',
+  soundHelp: 'Short sounds for a tap, an idea, and finishing. Off until you turn this on. The silent switch still mutes them.',
   haptics: 'Haptics',
   shake: 'Shake to generate',
   shakeHelp: 'Off unless you turn it on. A firm shake, then a short pause.',
@@ -193,6 +195,7 @@ const ru: Dictionary = {
   offlineChip: 'Офлайн-идея',
   standIn: 'МАКЕТ · ЭТО ЕЩЁ НЕ 3D-КУСЯ',
   standInA11y: 'Макет персонажа, это ещё не Куся',
+  characterA11y: 'Куся',
   openPodcast: 'Открыть в Apple Podcasts',
   activities: 'Занятия',
   calendar: 'Календарь',
@@ -249,7 +252,7 @@ const ru: Dictionary = {
   english: 'English',
   russian: 'Русский',
   sound: 'Звук',
-  soundHelp: 'Звуков пока нет. Переключатель сохранится на потом.',
+  soundHelp: 'Короткие звуки на нажатие, идею и завершение. Выключено, пока ты сам не включишь. Бесшумный режим iPhone их всё равно глушит.',
   haptics: 'Вибрация',
   shake: 'Встряхнуть, чтобы выбрать',
   shakeHelp: 'Выключено, пока ты сам не включишь. Нужно заметное встряхивание, потом короткая пауза.',

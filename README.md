@@ -4,7 +4,7 @@ Your little companion for life beyond the scroll.
 
 kusja is a personal iOS app. You open it, tap the character (or shake the phone, if you turned that on), get one activity, leave, and do it. You can come back and press Done. There is no account, no backend, and no cloud database.
 
-The character on screen is a **stand-in**. The label on it says so. The final 3D Kusja is Phase 6.
+The character on screen is still a **stand-in**, and the label on it says so, until `assets/character/kusja.glb` is in the repo. The GLB renderer is wired. It does not invent a mesh.
 
 ## Stack
 
@@ -41,7 +41,7 @@ screens  ->  domain (selection, calendar, backup)
                 ->  offline catalogs
          ->  sqlite repositories
          ->  Keychain (keys only, never in sqlite or backups)
-character state machine  ->  activeRenderer (stand-in today)
+character state machine  ->  activeRenderer (GLB, or the labelled stand-in when the file is missing)
 ```
 
 One activity is chosen with equal probability among the ones that are switched on. It is not weighted by how many ideas it contains. The previous activity is skipped when more than one is enabled. Then:
@@ -59,7 +59,12 @@ Completed rows keep the text they had at the time, in the language they were in.
 ```text
 App.tsx                      navigation
 src/screens                  home, calendar, activities, editor, settings
-src/character                state machine, shake, stand-in, activeRenderer.ts
+src/character                state machine, GLB renderer, stand-in fallback, clip map
+assets/character             kusja.glb when it exists; test/pipeline-blob.glb is not the character
+assets/sounds                CC0 UI cues (Kenney), see ATTRIBUTION.md
+docs/character               asset contract and the Blender guide
+tools/blender                Blender 4.x scripts that build a file the contract accepts
+scripts/validate-glb.cjs     checks a GLB against the contract
 src/domain                   selection, defaults, duplicates, backup schema
 src/db                       SQL, migrations, repositories, expo-sqlite adapter
 src/ai                       prompts, zod, Gemini, Mistral, iTunes
@@ -164,15 +169,17 @@ These are the limits this project is built around. Apple can change them.
 
 To point Gemini or Mistral at a different **free** model, change the constant at the top of `src/ai/providers.ts`. To add another provider, implement `IdeaProvider` in that file and teach `providerPlan` when it may run. Do not call a provider that is not free unless the Settings screen says it may cost money and the user turned it on.
 
-## Phase 6 character
+## The 3D character
 
-`src/character/activeRenderer.ts` exports the renderer the home screen uses. Today that is `StandInRenderer` in `src/character/StandIn.tsx`. It is a flat drawing with a dashed label.
+`src/character/activeRenderer.ts` exports the renderer the home screen uses. That is the GLB renderer. `isStandIn` is false. While `assets/character/kusja.glb` is absent, or if the file fails to load, the renderer mounts `StandInRenderer` and the dashed label stays. The test blob in `assets/character/test/` is never that file.
 
-The state machine in `src/character/machine.ts` does not know how the character is drawn. States: `idle`, `tap`, `shake`, `thinking`, `ideaFound`, `completed`, `drowsy`, `sleeping`, `wake`. Sleep starts after 60 seconds of inactivity while the app is open and idle. A tap wakes. Animations and the accelerometer stop when the app is in the background or the screen is not focused. Shake is off until Settings says otherwise (threshold and cooldown live in `src/character/timing.ts`).
+`react-native-filament` 1.11.0 (the current release, May 2026) does not ship on this app. React Native 0.88 removed `RCTCxxBridge`, and the pod still casts the bridge to it, so the iOS compile fails. That is [margelo/react-native-filament#362](https://github.com/margelo/react-native-filament/issues/362), opened 7 December 2026 and still open, with no release after 1.11.0. The library also peers `react-native-worklets-core`, and this app already depends on Reanimated 4's `react-native-worklets`. Those two packages are not a supported pair. The view is `@react-three/fiber` 9.8.2 (the native entry) on `expo-gl`, which SDK 58 ships. It is OpenGL ES, not Filament's Metal path. Draco, meshopt, and KTX2 are off because their decoders are not reliable here.
 
-Phase 6 should replace the export in `activeRenderer.ts` with a GLB renderer, preferably `react-native-filament`, and set `isStandIn` to false. Use React Three Fiber and `expo-gl` only if filament cannot ship on this SDK. Props to keep: `state`, `reducedMotion`, `paused`, `size`. The reference for the final Kusja is milky white with raspberry accents; the eyes stay blue. Do not reuse the stand-in as if it were that model.
+The state machine in `src/character/machine.ts` does not know how the character is drawn. States: `idle`, `tap`, `shake`, `thinking`, `ideaFound`, `completed`, `drowsy`, `sleeping`, `wake`. Each one maps to a clip in `src/character/contract.json`. Sleep starts after 60 seconds of inactivity while the app is open and idle. A tap wakes. The GL view and the accelerometer stop when the app is in the background or the home screen is not focused. Reduce Motion (the switch, or iOS Reduce Motion) holds a pose instead of playing the loops. Shake is off until Settings says otherwise.
 
-Sounds: `src/character/sounds.ts` is a no-op. There are no audio files. Add original audio, or CC0 audio plus an attribution file, later. The Settings switch is saved and does nothing until then.
+The model itself is not in the repo. The owner builds it in Blender with `tools/blender/` and `docs/character/blender-guide.md`. The contract (names, lengths, budgets) is `docs/character/asset-contract.md`.
+
+Sounds: four short CC0 cues from Kenney's Interface Sounds, converted to m4a. See `assets/sounds/ATTRIBUTION.md`. The Settings switch is still off until you turn it on, and it is checked before `playCue`. The silent switch mutes them. They do not play in the background.
 
 ## Backup and restore
 
@@ -194,4 +201,4 @@ Playfair Display and Manrope are under the SIL Open Font License. The license te
 
 ## What was not run on a phone
 
-Unit tests and `tsc` were run here. `npx expo prebuild --platform ios` was run here and the entitlements file was an empty plist, deployment target 16.4, bundle id `app.kusja`. The Xcode compile and every on-device behaviour (Keychain, shake, haptics, the unsigned install, LocalDevVPN) need the GitHub macOS run and your iPhone. Do not treat this README as a claim that those already succeeded.
+Unit tests and `tsc` were run here. The pipeline GLB was loaded with three.js in Node. It was not drawn. There is no Xcode and no iPhone in this environment, so the GL view, the raycast, the silent switch, and the unsigned install are verified by the GitHub macOS build and then by you. `npx expo prebuild --platform ios` was run here before this phase and the entitlements file was an empty plist, deployment target 16.4, bundle id `app.kusja`. Do not treat this README as a claim that the character has been seen on a phone.

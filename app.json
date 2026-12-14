@@ -53,6 +53,16 @@
           }
         }
       ],
+      "expo-asset",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundRecording": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
       "./plugins/withFreeAccountEntitlements"
     ]
   }

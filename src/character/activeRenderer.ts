@@ -1,9 +1,18 @@
-import { standInRenderer } from './StandIn';
+import { KusjaRenderer } from './KusjaRenderer';
 
 /**
- * Phase 6: replace `standInRenderer` with a GLB renderer that implements
- * the same props (see StandIn.tsx). Prefer react-native-filament.
- * Fall back to React Three Fiber / expo-gl only if filament cannot ship
- * in this Expo SDK. Set `isStandIn` to false and do not draw the stand-in label.
+ * The home screen draws this. It is the GLB renderer. `isStandIn` stays
+ * false. When the character file is missing or fails to load, KusjaRenderer
+ * mounts the labelled stand-in itself.
+ *
+ * react-native-filament 1.11.0 does not build on React Native 0.88
+ * (RCTCxxBridge was removed; see margelo/react-native-filament#362) and it
+ * peers react-native-worklets-core, which fights the Reanimated 4 worklets
+ * package this app already uses. The view is @react-three/fiber/native on
+ * expo-gl instead.
  */
-export const activeCharacterRenderer = standInRenderer;
+export const activeCharacterRenderer = {
+  id: 'gltf' as const,
+  isStandIn: false,
+  Renderer: KusjaRenderer,
+};
