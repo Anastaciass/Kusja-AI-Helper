@@ -1,11 +1,27 @@
 import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 import type { SqlDb, SqlValue } from './sql';
+import { StartupError, logInit } from './startup';
 
-/** Opens the on-device database. Keys never go in here. */
+/**
+ * Opens kusja.db in expo-sqlite's default directory (the app's Documents/SQLite
+ * folder). No app group and no custom path: a Sideloadly re-sign drops app
+ * groups, and this file does not use one.
+ * Keys never go in here.
+ */
 export async function openAppDatabase(): Promise<SqlDb> {
-  const db = await openDatabaseAsync('kusja.db');
-  await db.execAsync('PRAGMA journal_mode = WAL');
-  await db.execAsync('PRAGMA foreign_keys = ON');
+  let db: SQLiteDatabase;
+  try {
+    logInit('open', 'kusja.db');
+    db = await openDatabaseAsync('kusja.db');
+  } catch (error) {
+    throw new StartupError('open', error);
+  }
+  try {
+    logInit('pragma', 'journal_mode=WAL');
+    await db.execAsync('PRAGMA journal_mode = WAL');
+  } catch (error) {
+    throw new StartupError('pragma-journal', error);
+  }
   return wrapExpo(db);
 }
 

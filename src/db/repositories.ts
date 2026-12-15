@@ -11,7 +11,9 @@ import type {
   Settings,
 } from '../domain/types';
 import { defaultSettings } from '../domain/types';
+import { migrate } from './migrate';
 import type { SqlDb, SqlValue } from './sql';
+import { logInit } from './startup';
 
 type ActivityRow = {
   id: string;
@@ -179,10 +181,18 @@ export async function restoreDefaultActivities(db: SqlDb): Promise<void> {
 }
 
 export async function seedIfNeeded(db: SqlDb): Promise<void> {
+  // The phone used to query `settings` before any CREATE TABLE. Tests had
+  // already called migrate(), so they never saw the missing table.
+  await migrate(db);
   const seeded = await getSetting(db, 'seeded');
-  if (seeded === '1') return;
+  if (seeded === '1') {
+    logInit('seed', 'already present');
+    return;
+  }
+  logInit('seed', 'writing default activities');
   await restoreDefaultActivities(db);
   await setSetting(db, 'seeded', '1');
+  logInit('seed', 'done');
 }
 
 export async function getSetting(db: SqlDb, key: string): Promise<string | null> {

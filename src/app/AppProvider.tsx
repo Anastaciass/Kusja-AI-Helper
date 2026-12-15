@@ -1,11 +1,13 @@
 import { getLocales } from 'expo-localization';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, Text, View } from 'react-native';
-import { colors, fonts } from '../theme/theme';
+import { AccessibilityInfo, View } from 'react-native';
+import { NotebookError } from './NotebookError';
+import { colors } from '../theme/theme';
 import { dictionaryFor, type Dictionary } from '../i18n/dictionary';
 import { createId } from '../domain/id';
 import type { Activity, Completion, IdeaCard, Language, Settings } from '../domain/types';
 import { openAppDatabase } from '../db/expoDatabase';
+import { asStartupError, logInit } from '../db/startup';
 import {
   addCompletion,
   addGeneration,
@@ -52,7 +54,8 @@ const AppContext = createContext<AppModel | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [db, setDb] = useState<SqlDb | null>(null);
-  const [error, setError] = useState(false);
+  const [failure, setFailure] = useState<{ step: string; message: string } | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [activities, setActivities] = useState<Activity[]>([]);
   const [completions, setCompletions] = useState<Completion[]>([]);
   const [settings, setSettings] = useState<Settings | null>(null);
@@ -71,23 +74,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false;
-    openAppDatabase()
+    boot()
       .then(async (database) => {
-        await seedIfNeeded(database);
-        const code = getLocales()[0]?.languageCode;
-        const device: Language = code === 'ru' ? 'ru' : 'en';
-        await ensureLanguage(database, device);
         if (cancelled) return;
         setDb(database);
+        logInit('settings', 'read');
         await reloadFrom(database);
+        logInit('ready');
       })
-      .catch(() => {
-        if (!cancelled) setError(true);
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        const wrapped = asStartupError('settings', error);
+        console.warn(`[kusja] startup failed at ${wrapped.step}: ${wrapped.message}`);
+        setFailure({ step: wrapped.step, message: wrapped.message });
       });
     return () => {
       cancelled = true;
     };
-  }, [reloadFrom]);
+  }, [attempt, reloadFrom]);
 
   useEffect(() => {
     let mounted = true;
@@ -183,13 +187,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     };
   }, [activities, completions, db, reload, reloadFrom, settings, systemReduced, updateSettings]);
 
-  if (error) {
+  if (failure) {
     return (
-      <View style={{ flex: 1, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-        <Text style={{ fontFamily: fonts.ui, color: colors.deep, textAlign: 'center' }}>
-          Kusja could not open her notebook. / Куся не смогла открыть свою тетрадь.
-        </Text>
-      </View>
+      <NotebookError
+        step={failure.step}
+        message={failure.message}
+        onRetry={() => {
+          setFailure(null);
+          setDb(null);
+          setSettings(null);
+          setAttempt((value) => value + 1);
+        }}
+      />
     );
   }
   if (!value) {
@@ -208,4 +217,23 @@ export function useApp(): AppModel {
 
 export function useOptionalApp(): AppModel | null {
   return useContext(AppContext);
+}
+
+async function boot(): Promise<SqlDb> {
+  const database = await openAppDatabase();
+  try {
+    logInit('seed');
+    await seedIfNeeded(database);
+  } catch (error) {
+    throw asStartupError('seed', error);
+  }
+  try {
+    const code = getLocales()[0]?.languageCode;
+    const device: Language = code === 'ru' ? 'ru' : 'en';
+    logInit('language', device);
+    await ensureLanguage(database, device);
+  } catch (error) {
+    throw asStartupError('language', error);
+  }
+  return database;
 }
