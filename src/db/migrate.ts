@@ -1,4 +1,5 @@
 import type { SqlDb } from './sql';
+import { StartupError, logInit } from './startup';
 
 export const SCHEMA_VERSION = 1;
 
@@ -63,21 +64,38 @@ export const MIGRATIONS: { version: number; statements: string[] }[] = [
 ];
 
 export async function migrate(db: SqlDb): Promise<void> {
-  await db.exec('PRAGMA foreign_keys = ON');
-  const row = await db.get<{ user_version: number }>('PRAGMA user_version');
-  let current = Number(row?.user_version ?? 0);
+  try {
+    logInit('pragma', 'foreign_keys=ON');
+    await db.exec('PRAGMA foreign_keys = ON');
+  } catch (error) {
+    throw new StartupError('pragma-foreign-keys', error);
+  }
+  let current: number;
+  try {
+    const row = await db.get<{ user_version: number }>('PRAGMA user_version');
+    current = Number(row?.user_version ?? 0);
+    logInit('schema', `user_version ${current}`);
+  } catch (error) {
+    throw new StartupError('pragma-user-version', error);
+  }
   for (const migration of MIGRATIONS) {
     if (migration.version <= current) continue;
     if (migration.version !== current + 1) {
-      throw new Error(`Migration ${migration.version} is out of order.`);
+      throw new StartupError('migrate', new Error(`Migration ${migration.version} is out of order.`));
     }
-    await db.transaction(async () => {
-      for (const statement of migration.statements) {
-        await db.exec(statement);
-      }
-    });
-    await db.exec(`PRAGMA user_version = ${migration.version}`);
+    logInit('migration', `apply ${migration.version} (${migration.statements.length} statements)`);
+    try {
+      await db.transaction(async () => {
+        for (const statement of migration.statements) {
+          await db.exec(statement);
+        }
+      });
+      await db.exec(`PRAGMA user_version = ${migration.version}`);
+    } catch (error) {
+      throw new StartupError(`migration-${migration.version}`, error);
+    }
     current = migration.version;
+    logInit('migration', `applied ${migration.version}`);
   }
 }
 

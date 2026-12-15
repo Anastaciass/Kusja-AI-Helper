@@ -13,9 +13,17 @@ export const GEMINI_ACCOUNT = 'kusja.gemini';
 export const MISTRAL_ACCOUNT = 'kusja.mistral';
 
 async function read(account: string): Promise<string | undefined> {
-  const value = await SecureStore.getItemAsync(account, OPTIONS);
-  const trimmed = value?.trim();
-  return trimmed ? trimmed : undefined;
+  try {
+    const value = await SecureStore.getItemAsync(account, OPTIONS);
+    const trimmed = value?.trim();
+    return trimmed ? trimmed : undefined;
+  } catch (error) {
+    // A re-signed free Apple ID build can fail the keychain read. That must
+    // not stop the database from opening. The stored value is never logged.
+    const message = error instanceof Error ? error.message : 'keychain read failed';
+    console.warn(`[kusja] keychain read failed for ${account}: ${message}`);
+    return undefined;
+  }
 }
 
 export async function loadAiKeys(): Promise<{ gemini?: string; mistral?: string }> {
@@ -26,14 +34,24 @@ export async function loadAiKeys(): Promise<{ gemini?: string; mistral?: string 
 export async function saveAiKey(which: 'gemini' | 'mistral', value: string): Promise<void> {
   const account = which === 'gemini' ? GEMINI_ACCOUNT : MISTRAL_ACCOUNT;
   const trimmed = value.trim();
-  if (!trimmed) {
-    await SecureStore.deleteItemAsync(account, OPTIONS);
-    return;
+  try {
+    if (!trimmed) {
+      await SecureStore.deleteItemAsync(account, OPTIONS);
+      return;
+    }
+    await SecureStore.setItemAsync(account, trimmed, OPTIONS);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'keychain write failed';
+    console.warn(`[kusja] keychain write failed for ${account}: ${message}`);
   }
-  await SecureStore.setItemAsync(account, trimmed, OPTIONS);
 }
 
 export async function clearAiKey(which: 'gemini' | 'mistral'): Promise<void> {
   const account = which === 'gemini' ? GEMINI_ACCOUNT : MISTRAL_ACCOUNT;
-  await SecureStore.deleteItemAsync(account, OPTIONS);
+  try {
+    await SecureStore.deleteItemAsync(account, OPTIONS);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'keychain delete failed';
+    console.warn(`[kusja] keychain delete failed for ${account}: ${message}`);
+  }
 }
